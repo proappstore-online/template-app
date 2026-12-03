@@ -67,6 +67,7 @@ This app uses `@proappstore/sdk`. Available modules:
 - `app.kv` — per-user storage (10MB, 100 keys)
 - `app.counters` — atomic shared counters
 - `app.rooms` — real-time WebSocket rooms
+- `app.video` — live audio/video (Cloudflare Realtime SFU): `join(roomId, { publish?, quality? })`; same `mcp.json` `rooms` rule as rooms, optional `publish` action says who may publish; React `useVideo`
 - `app.proxy` — secret-injecting API proxy
 - `app.roles` — app-level RBAC
 - `app.email` — transactional email (100/day)
