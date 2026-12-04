@@ -27,8 +27,8 @@ importers:
   web:
     dependencies:
       '@proappstore/sdk':
-        specifier: ^1.16.99
-        version: 1.16.99(react@19.2.7)
+        specifier: ^1.16.113
+        version: 1.16.113(react@19.2.7)
       react:
         specifier: ^19.2.5
         version: 19.2.7
@@ -958,8 +958,8 @@ packages:
     engines: {node: '>=20'}
     hasBin: true
 
-  '@proappstore/sdk@1.16.99':
-    resolution: {integrity: sha512-c0B5DLgRpz9y2ELRdWTN1xB0iybxXkuOV90jH+g31bpGTh9uUuIEw+KVJjhGrDspyxyCAGtMwxgW+myH/nT2NA==}
+  '@proappstore/sdk@1.16.113':
+    resolution: {integrity: sha512-7FMrSKQJf3mQ+lDWWOYhd7Eo55q8ultNd9ENpVIj498KBPvi3IPosrKexoCst0v/sFJvrjtCZVMgmIGd/HRxRg==}
     peerDependencies:
       react: ^18.0.0 || ^19.0.0
     peerDependenciesMeta:
@@ -4261,7 +4261,7 @@ snapshots:
     dependencies:
       playwright: 1.65.0
 
-  '@proappstore/sdk@1.16.99(react@19.2.7)':
+  '@proappstore/sdk@1.16.113(react@19.2.7)':
     optionalDependencies:
       react: 19.2.7
 

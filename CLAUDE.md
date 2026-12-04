@@ -25,6 +25,8 @@ app name, visible primary navigation icons, then a 44px avatar button opening
 titles; it is rendered only as the avatar, not a duplicate navigation item.
 Use AppShell's `renderNav` and `renderLocalTopbar` slots; do not stack another navbar.
 Keep sign-in, appearance and account controls on the Profile page using SDK controls.
+Use SDK 1.16.113 or newer so the Profile page does not show a platform upgrade offer.
+Do not add hard-coded platform subscription prices or upgrade prompts to the starter.
 Add an icon to each primary NAV entry. Keep the mobile primary list short (up to four).
 
 `access="local"` makes the shell and Profile available before sign-in; it does not
