@@ -40,10 +40,3 @@ test('public starter metadata and manifest are neutral', () => {
   assert.match(vite, /description: 'Explore APPNAME\.'/)
   assert.doesNotMatch(vite, /ProAppStore/)
 })
-
-test('compliance does not require a public platform link', () => {
-  const workflow = read('.github/workflows/compliance.yml')
-
-  assert.doesNotMatch(workflow, /ProAppStore link/)
-  assert.doesNotMatch(workflow, /grep -r "proappstore\.online" web\/src/)
-})

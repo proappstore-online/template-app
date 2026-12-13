@@ -29,7 +29,7 @@ This adds a `worker/` directory for those workloads. `worker/` is absent by defa
 - `web/public/og-image.png` — neutral 1200x630 shared-link preview image for `https://APPNAME.proappstore.online`.
 - `marketing/` — Astro + Tailwind (pinned) static marketing site for `https://about-APPNAME.proappstore.online`: home, Privacy Policy and Terms & Conditions. Copy, owner, contact and brand colours (mapped into the Tailwind theme) live in `marketing/src/site.ts`. `pnpm build:marketing` writes static HTML to `marketing/dist/`; `pnpm dev:marketing` previews it.
 - `package.json` — pnpm workspace, `dev` / `build` / `typecheck` scripts. `prebuild` runs platform compliance check.
-- `.github/workflows/` — deploy (R2, keyless OIDC), compliance (MIT + brand + PWA), CI (typecheck); worker step runs only when `worker/package.json` exists. Every job is routed to a runner by the router job (see [CI](#ci)).
+- `.github/workflows/` — deploy (`pas check`, then R2, keyless OIDC), CI (typecheck, tests, build); worker step runs only when `worker/package.json` exists. Every job is routed to a runner by the router job (see [CI](#ci)).
 - `.gitignore` — excludes node_modules, dist, .env files.
 
 ## CI
