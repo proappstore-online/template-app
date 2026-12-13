@@ -7,6 +7,11 @@ An independently branded app.
 - Build: `pnpm build` (runs platform compliance check via prebuild)
 - Deploy: `git push origin main` (auto-deploys via GitHub Actions → R2)
 
+## Before planning a feature
+
+Call `reuse_catalogue` on the ProAppStore MCP server (https://mcp.proappstore.online/mcp). It is one short
+list of the services, components and tested recipes that already exist. Build only what is missing.
+
 ## Public branding
 
 Keep public app surfaces app-owned. The starter passes `branding="app"` to
