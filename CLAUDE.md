@@ -12,6 +12,12 @@ An independently branded app.
 Call `reuse_catalogue` on the ProAppStore MCP server (https://mcp.proappstore.online/mcp). It is one short
 list of the services, components and tested recipes that already exist. Build only what is missing.
 
+## Testing actions
+
+`tests/actions.test.mjs` runs the actions in `mcp.json` on a real D1 (`pnpm test`). Add a test for every
+action you add: who may use it, and what nobody else can see or change. Do not write your own harness.
+https://docs.proappstore.online/mcp-app-tools/#test-your-actions
+
 ## Public branding
 
 Keep public app surfaces app-owned. The starter passes `branding="app"` to
