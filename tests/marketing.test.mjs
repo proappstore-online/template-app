@@ -17,10 +17,12 @@ test('the marketing site pins Astro and ships home, Privacy and Terms pages', ()
 
 test('APPNAME appears only in files pas create substitutes', () => {
   // pas create replaces APPNAME in .ts/.json/... but not .astro, so app config stays in src/site.ts.
+  // Split, because it replaces the placeholder in this file too: an app called "menu" would look for that word.
+  const placeholder = new RegExp('APP' + 'NAME')
   const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((entry) =>
     entry.isDirectory() ? walk(join(dir, entry.name)) : [join(dir, entry.name)])
   for (const file of walk(resolve(root, 'marketing/src')).filter((f) => f.endsWith('.astro'))) {
-    assert.doesNotMatch(readFileSync(file, 'utf8'), /APPNAME/, file)
+    assert.doesNotMatch(readFileSync(file, 'utf8'), placeholder, file)
   }
 })
 

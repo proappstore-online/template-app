@@ -19,11 +19,11 @@
     "build:marketing": "pnpm --filter @APPNAME/marketing build",
     "typecheck": "pnpm --filter @APPNAME/web exec tsc -b",
     "test": "pnpm --filter @APPNAME/web exec tsc -b && node --test tests/*.test.mjs",
-    "test:browser": "playwright test"
+    "test:browser": "pnpm --filter @APPNAME/web build && playwright test"
   },
   "devDependencies": {
     "@playwright/test": "1.65.0",
-    "@proappstore/cli": "2.6.85",
+    "@proappstore/cli": "2.6.97",
     "miniflare": "4.20250906.0"
   }
 }

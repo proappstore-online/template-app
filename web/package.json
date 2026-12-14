@@ -9,7 +9,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@proappstore/sdk": "^1.16.113",
+    "@proappstore/sdk": "^1.16.137",
     "react": "^19.2.5",
     "react-dom": "^19.2.5"
   },

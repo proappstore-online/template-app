@@ -18,6 +18,13 @@ list of the services, components and tested recipes that already exist. Build on
 action you add: who may use it, and what nobody else can see or change. Do not write your own harness.
 https://docs.proappstore.online/mcp-app-tools/#test-your-actions
 
+## Looking at the app and testing its screens
+
+`pnpm build && pnpm exec pas preview` opens the built app on your computer, signed in as Alice, Bob or nobody, with the
+real actions on a fresh local database. Browser tests (`pnpm test:browser`) use the same server through `serveApp()`, as in
+`tests/browser/items.spec.ts`. Do not answer `/.pas/` or `/api/v1/` calls by hand: such a test passes even when the real
+action would refuse. https://docs.proappstore.online/mcp-app-tools/#open-the-app-as-different-people
+
 ## Public branding
 
 Keep public app surfaces app-owned. The starter passes `branding="app"` to
@@ -35,6 +42,8 @@ app name, visible primary navigation icons, then a 44px avatar button opening
 `/profile`. Desktop also shows navigation labels. Keep Profile in NAV for page
 titles; it is rendered only as the avatar, not a duplicate navigation item.
 Use AppShell's `renderNav` and `renderLocalTopbar` slots; do not stack another navbar.
+Routing is the SDK's: add a screen to `Screens` in `web/src/App.tsx`, read ids with `matchRoute`, go to a screen with
+`navigate`, and call `useLeaveGuard` in a form that would lose typed text. `UpdateNotice` stays once, in `App`.
 Keep sign-in, appearance and account controls on the Profile page using SDK controls.
 Use SDK 1.16.113 or newer so the Profile page does not show a platform upgrade offer.
 Do not add hard-coded platform subscription prices or upgrade prompts to the starter.
@@ -189,8 +198,8 @@ https://docs.proappstore.online/mcp-app-tools/#d1-limits
 The starter explicitly selects `authMode: 'platform-cookie'` in `initPro()`.
 Keep this mode on PAS-hosted apps: the host owns the HttpOnly session and mediates
 authenticated requests. Do not add session tokens to JavaScript or browser storage.
-Local Vite preview does not provide the host's authentication routes; verify real
-sign-in on the deployed PAS hostname, and use fixtures for local authenticated tests.
+`vite dev` and `vite preview` do not provide the host's authentication routes, so the app is
+always signed out there: use `pas preview`. Verify the real sign-in on the deployed PAS hostname.
 
 ```ts
 app.auth.signIn()         // GitHub OAuth (default)

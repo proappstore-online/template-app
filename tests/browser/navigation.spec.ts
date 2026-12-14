@@ -1,12 +1,16 @@
 import { test, expect } from '@playwright/test'
+import { serveApp } from '@proappstore/cli/testing'
+
+const avatar='data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="32" height="32"%3E%3Crect width="32" height="32" fill="teal"/%3E%3C/svg%3E'
+let host: Awaited<ReturnType<typeof serveApp>>
+test.beforeAll(async () => { host = await serveApp({ people: { nina: { name: 'Nina', avatarUrl: avatar } } }) })
+test.afterAll(() => host.close())
 
 for (const signedIn of [false, true]) {
   test(`${signedIn ? 'account avatar' : 'guest profile icon'} opens the dedicated Profile from compact navigation`, async ({ page, isMobile }) => {
-    const avatar='data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="32" height="32"%3E%3Crect width="32" height="32" fill="teal"/%3E%3C/svg%3E'
-    await page.route('**/.pas/auth/me', r => r.fulfill({status:signedIn?200:401,json:signedIn?{id:'nav-test',name:'Navigation Tester',avatarUrl:avatar,roles:[]}: {}}))
-    await page.route('**/api/v1/**', r => r.fulfill({json:{rows:[],meta:{changes:1}}}))
+    if(signedIn) await host.signIn(page.context(),'nina')
     await page.route('https://fonts.googleapis.com/**', r => r.fulfill({body:'',contentType:'text/css'}))
-    await page.goto('/', {waitUntil:'domcontentloaded'})
+    await page.goto(host.url, {waitUntil:'domcontentloaded'})
     const header=page.getByRole('banner'), nav=header.getByRole('navigation',{name:'Main'}), profile=header.getByRole('button',{name:'Open profile',exact:true})
     await expect(profile).toBeVisible()
     await expect(nav.getByRole('link')).toHaveCount(2)

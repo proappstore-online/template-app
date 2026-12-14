@@ -12,8 +12,8 @@ importers:
         specifier: 1.65.0
         version: 1.65.0
       '@proappstore/cli':
-        specifier: 2.6.85
-        version: 2.6.85
+        specifier: 2.6.97
+        version: 2.6.97
       miniflare:
         specifier: 4.20250906.0
         version: 4.20250906.0
@@ -33,8 +33,8 @@ importers:
   web:
     dependencies:
       '@proappstore/sdk':
-        specifier: ^1.16.113
-        version: 1.16.113(react@19.2.7)
+        specifier: ^1.16.137
+        version: 1.16.137(react@19.2.7)
       react:
         specifier: ^19.2.5
         version: 19.2.7
@@ -1127,17 +1127,17 @@ packages:
   '@poppinss/exception@1.2.3':
     resolution: {integrity: sha512-dCED+QRChTVatE9ibtoaxc+WkdzOSjYTKi/+uacHWIsfodVfpsueo3+DKpgU5Px8qXjgmXkSvhXvSCz3fnP9lw==}
 
-  '@proappstore/cli@2.6.85':
-    resolution: {integrity: sha512-pHaEY6iLJLxtyuaNOmNJztL53t9eGUgNyald8WqvB5A6dUYICaUyIDf3fDsQV65LxCJ4aeioetWdBScObRX2dA==}
+  '@proappstore/cli@2.6.97':
+    resolution: {integrity: sha512-jsklL10a07H4yl/6hKHx4X8v44VkdOiYtVLrLIEOZlq6stj2SuRRDFhqteGum5Rn9mezwbkzp2U50ZknG6RBig==}
     engines: {node: '>=22'}
     hasBin: true
 
-  '@proappstore/compliance@0.2.47':
-    resolution: {integrity: sha512-2Yj0m7a/lE7K3duK/3NpCBGtHX7SINp7inAhTw8pPMqkz5aHG3b6tcez531pwx1ts806mJ0CVOSxdsYLLaxhvg==}
+  '@proappstore/compliance@0.2.50':
+    resolution: {integrity: sha512-ZmFbn7dIJUFibwQXtCxvksMjd9ins31+c3aoLGOkf6VUPHRZH76Q3WLSw0zE/KN4fEZPKRPREERJDFulyLEA8w==}
     engines: {node: '>=22'}
 
-  '@proappstore/sdk@1.16.113':
-    resolution: {integrity: sha512-7FMrSKQJf3mQ+lDWWOYhd7Eo55q8ultNd9ENpVIj498KBPvi3IPosrKexoCst0v/sFJvrjtCZVMgmIGd/HRxRg==}
+  '@proappstore/sdk@1.16.137':
+    resolution: {integrity: sha512-cM/GRL49/0moLvuyRh1N2ihFIk3+RxG3EURFZuQFoB/uZGm/irN5ShzWqpfgO9z9QzgrIZ2U+f6yH1YSsLSzAw==}
     peerDependencies:
       react: ^18.0.0 || ^19.0.0
     peerDependenciesMeta:
@@ -4658,16 +4658,16 @@ snapshots:
 
   '@poppinss/exception@1.2.3': {}
 
-  '@proappstore/cli@2.6.85':
+  '@proappstore/cli@2.6.97':
     dependencies:
-      '@proappstore/compliance': 0.2.47
+      '@proappstore/compliance': 0.2.50
       commander: 12.1.0
 
-  '@proappstore/compliance@0.2.47':
+  '@proappstore/compliance@0.2.50':
     dependencies:
       es-module-lexer: 1.7.0
 
-  '@proappstore/sdk@1.16.113(react@19.2.7)':
+  '@proappstore/sdk@1.16.137(react@19.2.7)':
     optionalDependencies:
       react: 19.2.7
 
