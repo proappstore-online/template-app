@@ -34,7 +34,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: pnpm
+          # Self-hosted Macs already have the pnpm store on disk (platform#767).
+          cache: ${{ runner.environment == 'github-hosted' && 'pnpm' || '' }}
       - run: pnpm install --frozen-lockfile
       - run: pnpm typecheck
       # By path, so it also works while the package name is a placeholder. The deploy runs `pas check`.
